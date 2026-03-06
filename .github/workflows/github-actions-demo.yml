@@ -1,0 +1,13 @@
+name: Newman Tests
+# run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: postman/newman
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Run API Test
+        run: newman run "Restful Booker BVT.postman_collection" -e Production.postman_environment
